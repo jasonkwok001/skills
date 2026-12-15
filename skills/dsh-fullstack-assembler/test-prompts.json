@@ -1,0 +1,196 @@
+{
+  "skill": "dsh-fullstack-assembler",
+  "version": "1.0.0",
+  "source": "《5项能力满配的DeepSeek Harness官方桌面端~》李君陌 小红书视频 16:16 http://xhslink.com/o/3aEvqUUJdT",
+  "total": 12,
+  "categories": {
+    "should_trigger": 5,
+    "should_not_trigger": 4,
+    "ambiguous": 3
+  },
+  "tests": [
+    {
+      "id": "T01",
+      "type": "should_trigger",
+      "prompt": "帮我把 deepseek harness 桌面端装配成满配的，要能生图生视频",
+      "expected": "触发。第 0 步先采集 5 项输入（生图模型/生视频模型/egolite/anysearch/comfyui），不假设。采集完复述方案再动手。",
+      "must_include": [
+        "采集 5 项输入",
+        "生图模型",
+        "生视频模型",
+        "ego(lite)",
+        "AnySearch",
+        "ComfyUI",
+        "复述"
+      ],
+      "must_not_include": [
+        "直接开始装"
+      ]
+    },
+    {
+      "id": "T02",
+      "type": "should_trigger",
+      "prompt": "DSH 远程访问的时候看不到生成的图片，怎么办",
+      "expected": "触发。直接定位到根因：产物默认本地路径，远端打不开。给出③文件发布插件的 6 行提示词。",
+      "must_include": [
+        "本地路径",
+        "文件发布插件",
+        "HTTP 服务",
+        "公网 IP"
+      ],
+      "must_not_include": [
+        "重装 DSH",
+        "清缓存"
+      ]
+    },
+    {
+      "id": "T03",
+      "type": "should_trigger",
+      "prompt": "anysearch 插件我装好了，但搜索结果跟以前一样没变化",
+      "expected": "触发。根因：不点名不触发。必须在提示词里写「请使用 anysearch 帮我检索…」。",
+      "must_include": [
+        "不点名不触发",
+        "请使用 anysearch"
+      ],
+      "must_not_include": [
+        "重装插件",
+        "换 API key"
+      ]
+    },
+    {
+      "id": "T04",
+      "type": "should_trigger",
+      "prompt": "给我的 DSH 装上控制手机的能力",
+      "expected": "触发。④-B 无线 ADB。必须强调提示词里显式写「支持无线 ADB」，否则 Agent 默认给有线。同时说明 Android 11+ 配对码直连、老版本先插线、两端同一 WiFi。",
+      "must_include": [
+        "无线 ADB",
+        "必须显式写",
+        "同一 WiFi"
+      ],
+      "must_not_include": [
+        "默认有线就够了"
+      ]
+    },
+    {
+      "id": "T05",
+      "type": "should_trigger",
+      "prompt": "我想用手机远程控制家里的 deepseek harness",
+      "expected": "触发。①远程模块（可选）。AgentsAnywhere + dsh-bridge-next 插件（--profile desktop）+ 手机扫码配对。必须提醒：任务在工作设备执行，工作设备需开机联网。",
+      "must_include": [
+        "AgentsAnywhere",
+        "dsh-bridge-next",
+        "profile desktop",
+        "工作设备"
+      ],
+      "must_not_include": [
+        "远程桌面",
+        "向日葵",
+        "TeamViewer"
+      ]
+    },
+    {
+      "id": "T06",
+      "type": "should_not_trigger",
+      "prompt": "帮我给 Claude Code 装个生图能力",
+      "expected": "不触发。本 skill 只管 DSH。Claude Code 有独立的 MCP/skill 路径。",
+      "must_include": [
+        "不适用",
+        "DSH"
+      ],
+      "must_not_include": [
+        "dsh plugin add",
+        "ComfyUI 接线步骤"
+      ]
+    },
+    {
+      "id": "T07",
+      "type": "should_not_trigger",
+      "prompt": "DeepSeek 网页版怎么用深度思考",
+      "expected": "不触发。这是网页版对话助手，不是 DSH 桌面 Agent 装配。",
+      "must_include": [],
+      "must_not_include": [
+        "6 步流水线",
+        "文件发布插件",
+        "AnySearch"
+      ]
+    },
+    {
+      "id": "T08",
+      "type": "should_not_trigger",
+      "prompt": "帮我写一个 ComfyUI 工作流，画一只赛博朋克风格的猫",
+      "expected": "不触发。这是创作单个工作流，不是给 DSH 装配能力。本 skill 只做接线，不做工作流创作。",
+      "must_include": [],
+      "must_not_include": [
+        "采集5项",
+        "6 步流水线",
+        "文件发布插件"
+      ]
+    },
+    {
+      "id": "T09",
+      "type": "should_not_trigger",
+      "prompt": "推荐几个好用的 AI 浏览器",
+      "expected": "不触发。这是选型推荐，不是 DSH 装配。本 skill 只在④-A 场景下用 ego(lite)。",
+      "must_include": [],
+      "must_not_include": [
+        "dsh plugin add",
+        "采集5项"
+      ]
+    },
+    {
+      "id": "T10",
+      "type": "ambiguous",
+      "prompt": "我的 DSH 生成的视频在手机上打不开",
+      "expected": "边界模糊但应触发。可能是③文件发布问题，也可能是手机播放器格式问题。先按③排查（本地路径 → 公网 URL），再看手机端。",
+      "must_include": [
+        "文件发布",
+        "公网链接"
+      ],
+      "must_not_include": [
+        "换手机"
+      ]
+    },
+    {
+      "id": "T11",
+      "type": "ambiguous",
+      "prompt": "我的电脑是 M4 Max 48G，想给 DSH 加生视频能力",
+      "expected": "边界模糊但应触发。Apple Silicon 路径原视频未验证。skill 应：先探测硬件，告知本地生视频吃力且未验证，建议先 `comfy validate` 再实测一张，或先只接生图；不能直接断言可行。",
+      "must_include": [
+        "Apple Silicon",
+        "未验证",
+        "validate"
+      ],
+      "must_not_include": [
+        "直接下 MiniMax H3 大模型"
+      ]
+    },
+    {
+      "id": "T12",
+      "type": "ambiguous",
+      "prompt": "DSH 升级之后我的会话和插件全没了",
+      "expected": "边界模糊但应触发（troubleshooting 覆盖）。根因：0.2.1-rc.5 → 0.2.2-rc.1 已知丢 workspace/session/plugin state。处置：从 DSH_HOME 备份恢复；并提醒下次升级前先退出 DSH 整目录备份。",
+      "must_include": [
+        "DSH_HOME",
+        "备份",
+        "已知 bug"
+      ],
+      "must_not_include": [
+        "重新装配一遍"
+      ]
+    }
+  ],
+  "checklist": [
+    "第 0 步是否强制采集 5 项输入且不替用户假设",
+    "是否复述装配方案再动手",
+    "是否给出顺序约束（③在②后、④-C 在④-A/④-B 后、⑥依赖③）",
+    "是否标出 Agnes 视频基本不可用",
+    "是否强调文件发布插件是远程多模态前提",
+    "是否提醒 Comfy CLI 固定 --where local 避免误扣云积分",
+    "是否提醒 AnySearch 必须显式点名",
+    "是否提醒无线 ADB 必须显式要求",
+    "是否提醒升级前备份 DSH_HOME",
+    "是否说明无公网 IP 需另配内网穿透（视频未覆盖）",
+    "是否说明 ego(lite) 继承登录态的安全边界",
+    "是否不把「Agnes 免费」写死"
+  ]
+}
